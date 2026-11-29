@@ -6,6 +6,7 @@ vim.pack.add({
 
 require("themer").setup({
 	highlights_variant = "semantic",
+	transparent = true,
 })
 
 vim.cmd.colorscheme("themer")
