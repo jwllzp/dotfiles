@@ -1,5 +1,5 @@
 -- local dev
--- vim.opt.rtp:prepend("/Users/jwllz/.herdr/worktrees/themer/mvp")
+-- vim.opt.rtp:prepend("")
 vim.pack.add({
 	"https://github.com/jwllzp/themer",
 })
