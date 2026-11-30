@@ -57,6 +57,7 @@ hl.config({
 		blur = { enabled = false },
 		active_opacity = 0.95,
 		inactive_opacity = 0.95,
+		fullscreen_opacity = 0.90,
 		dim_inactive = false,
 	},
 	layout = {
