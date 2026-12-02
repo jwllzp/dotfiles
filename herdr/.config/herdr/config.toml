@@ -264,6 +264,16 @@ description = "Open project"
 width = "60%"
 height = "60%"
 
+# Floating terminal: same shell as a split pane, in the focused pane's cwd.
+# Herdr closes a popup when its command exits; ~/.zshrc binds Esc to exit when HERDR_FLOAT is set.
+[[keys.command]]
+key = "prefix+f"
+type = "popup"
+command = "HERDR_FLOAT=1 exec \"${SHELL:-sh}\" -l"
+description = "Floating terminal"
+width = "80%"
+height = "80%"
+
 # Legacy indexed shortcut config is still parsed for compatibility.
 # Prefer switch_tab, switch_workspace, and focus_agent for new configs.
 # [keys.indexed]
