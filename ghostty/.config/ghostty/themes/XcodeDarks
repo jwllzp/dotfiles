@@ -1,7 +1,7 @@
 # Generated from Xcode "Darks" .xccolortheme
 
 # Background and foreground (plain text is 85% white over the background)
-background = #1f1f24
+background = #17171a
 foreground = #dfdfe0
 
 # Cursor colors (insertion point)
