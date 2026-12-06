@@ -11,5 +11,13 @@ vim.keymap.set("i", "<C-j>", "<Esc><C-w>j")
 vim.keymap.set("i", "<C-k>", "<Esc><C-w>k")
 vim.keymap.set("i", "<C-l>", "<Esc><C-w>l")
 vim.keymap.set("i", "<C-h>", "<Esc><C-w>h")
-
+vim.keymap.set("n", "gs", function()
+	require("gitsigns").setqflist("all", {}, function()
+		if vim.fn.getqflist({ size = 0 }).size > 0 then
+			vim.cmd.cfirst()
+		else
+			print("No hunks available")
+		end
+	end)
+end, { desc = "Git hunks to quickfix" })
 require("keymaps.file_copy").setup()
