@@ -88,6 +88,24 @@ local servers = {
 			},
 		},
 	},
+	ruff = {
+		enabled = true,
+		root_dir = function(bufnr, on_dir)
+			local py = require("config.python")
+			local dir = vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr))
+			local root = py.ruff_root(dir)
+			if root and py.bin(dir, "ruff") then
+				on_dir(root)
+			end
+		end,
+		cmd = function(dispatchers, config)
+			local exe = require("config.python").bin(config.root_dir, "ruff") or "ruff"
+			return vim.lsp.rpc.start({ exe, "server" }, dispatchers, { cwd = config.root_dir })
+		end,
+		on_attach = function(client)
+			client.server_capabilities.hoverProvider = false
+		end,
+	},
 	gopls = {
 		enabled = true,
 		settings = {
