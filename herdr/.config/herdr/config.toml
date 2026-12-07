@@ -423,10 +423,10 @@ rows = [["state_icon", "machine", { token = "$ws" }, { token = "$branch", dim = 
 # Expanded space rows. Built-ins are state_icon, state_text, workspace, branch, and git_status.
 # Custom values reported through workspace metadata use a $name token, for example $jj_status.
 # Inline token styles accept strict #RGB/#RRGGBB foregrounds plus bold and dim booleans.
-# [ui.sidebar.spaces]
+[ui.sidebar.spaces]
 # Blank rows between space entries. Set to 1 to restore the previous spacing.
 # row_gap = 0
-# rows = [["state_icon", "workspace"], ["branch", "git_status"]]
+rows = [["workspace", { token = "branch", dim = true }]]
 
 # Background notification popup delivery
 [ui.toast]
