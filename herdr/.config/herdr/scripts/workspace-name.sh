@@ -16,7 +16,7 @@ function field(obj, k,   p) {
 }
 {
   s = $0
-  while (match(s, /\{"active_tab_id"[^{}]*("worktree":\{[^{}]*\})?[^{}]*\}/)) {
+  while (match(s, /\{"active_tab_id"([^{}]|\{[^{}]*\})*\}/)) {
     o = substr(s, RSTART, RLENGTH); s = substr(s, RSTART + RLENGTH)
     n++
     id[n] = field(o, "workspace_id"); label[n] = field(o, "label")
