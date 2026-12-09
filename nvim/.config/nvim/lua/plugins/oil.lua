@@ -40,6 +40,7 @@ oil.setup({
 			end)
 		end,
 		["g."] = "actions.toggle_hidden",
+		["gs"] = false,
 		["<C-v>"] = {
 			"actions.select",
 			opts = { vertical = true },
