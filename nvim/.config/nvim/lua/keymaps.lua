@@ -13,7 +13,15 @@ vim.keymap.set("i", "<C-l>", "<Esc><C-w>l")
 vim.keymap.set("i", "<C-h>", "<Esc><C-w>h")
 vim.keymap.set("n", "gs", function()
 	require("gitsigns").setqflist("all", {}, function()
-		if vim.fn.getqflist({ size = 0 }).size > 0 then
+		local seen, files = {}, {}
+		for _, item in ipairs(vim.fn.getqflist()) do
+			if not seen[item.bufnr] then
+				seen[item.bufnr] = true
+				table.insert(files, { bufnr = item.bufnr, lnum = item.lnum, col = item.col, text = "changed" })
+			end
+		end
+		vim.fn.setqflist({}, "r", { title = "Git changed files", items = files })
+		if #files > 0 then
 			vim.cmd.cfirst()
 		else
 			print("No hunks available")
