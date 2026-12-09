@@ -6,6 +6,8 @@ herdr/.config/herdr/*.json
 herdr/.config/herdr/*.lock
 herdr/.config/herdr/*.log
 herdr/.config/herdr/*.socke
+herdr/.config/herdr/herdr.sock.agent
+herdr/.config/herdr/session-snapshots/
 
 nvim/.config/nvim/*/packer_compiled.lua
 nvim/.config/nvim/*.json
