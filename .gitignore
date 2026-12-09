@@ -2,6 +2,11 @@ k9s/.config/k9s/aliases.yaml
 k9s/.config/k9s/clusters/
 **/k9s/screen-dumps/
 
+herdr/.config/herdr/*.json
+herdr/.config/herdr/*.lock
+herdr/.config/herdr/*.log
+herdr/.config/herdr/*.socke
+
 nvim/.config/nvim/*/packer_compiled.lua
 nvim/.config/nvim/*.json
 nvim/.config/nvim/lua/plugins/ai-chat.lua
