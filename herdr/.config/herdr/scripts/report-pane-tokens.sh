@@ -22,6 +22,13 @@ if [ -n "$common" ]; then
 else
   repo=$(basename "$PWD")
 fi
+# Abbreviate: first letter of each _/-/./space-separated word, numbers kept whole
+# (jym_tracker -> jt, advent_of_code_2026 -> aoc2026, dotfiles -> d).
+repo=$(printf '%s\n' "$repo" | awk -F'[-_. ]+' '{
+  s = ""
+  for (i = 1; i <= NF; i++) if ($i != "") s = s ($i ~ /^[0-9]+$/ ? $i : substr($i, 1, 1))
+  print s
+}')
 
 "$HERDR" pane report-metadata "$HERDR_PANE_ID" --source git \
   --token repo="$repo" --token branch="$branch" >/dev/null 2>&1
