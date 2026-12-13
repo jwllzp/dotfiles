@@ -50,6 +50,9 @@
 -- })
 
 hl.config({
+	general = {
+		border_size = 0,
+	},
 	decoration = {
 		rounding = 10,
 		rounding_power = 2,
