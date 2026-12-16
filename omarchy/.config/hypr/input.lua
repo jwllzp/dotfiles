@@ -79,5 +79,9 @@ hl.config({
 o.window("(Alacritty|kitty|foot)", { scroll_touchpad = 1.5 })
 o.window("com.mitchellh.ghostty", { scroll_touchpad = 0.2 })
 
--- Disable the ThinkPad TrackPoint.
+-- thinkpad trackpoint
 hl.device({ name = "tpps/2-elan-trackpoint", enabled = false })
+
+-- moonlander
+hl.device({ name = "zsa-technology-labs-moonlander-mark-i", kb_options = "" })
+hl.device({ name = "zsa-technology-labs-moonlander-mark-i-keyboard", kb_options = "" })
