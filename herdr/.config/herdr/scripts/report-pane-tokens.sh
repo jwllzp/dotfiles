@@ -27,7 +27,7 @@ fi
 repo=$(printf '%s\n' "$repo" | awk -F'[-_. ]+' '{
   s = ""
   for (i = 1; i <= NF; i++) if ($i != "") s = s ($i ~ /^[0-9]+$/ ? $i : substr($i, 1, 1))
-  print s
+  print tolower(s)
 }')
 
 "$HERDR" pane report-metadata "$HERDR_PANE_ID" --source git \

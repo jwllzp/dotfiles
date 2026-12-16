@@ -12,7 +12,7 @@ HERDR=${HERDR_BIN_PATH:-herdr}
 function abbr(name,   w, c, i, r) {
   c = split(name, w, /[-_. ]+/); r = ""
   for (i = 1; i <= c; i++) if (w[i] != "") r = r (w[i] ~ /^[0-9]+$/ ? w[i] : substr(w[i], 1, 1))
-  return r
+  return tolower(r)
 }
 function field(obj, k,   p) {
   p = "\"" k "\":(\"[^\"]*\"|true|false)"
