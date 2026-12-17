@@ -60,9 +60,9 @@ hl.config({
 		rounding_power = 2,
 		shadow = { enabled = false },
 		blur = { enabled = false },
-		active_opacity = 0.95,
-		inactive_opacity = 0.95,
-		fullscreen_opacity = 0.90,
+		active_opacity = 1.0,
+		inactive_opacity = 1.0,
+		fullscreen_opacity = 1.0,
 		dim_inactive = false,
 	},
 	layout = {
@@ -74,3 +74,5 @@ hl.config({
 
 hl.env("XCURSOR_SIZE", "20")
 hl.env("HYPRCURSOR_SIZE", "20")
+
+o.window({ tag = "transparent-window" }, { opacity = "1 1" })
