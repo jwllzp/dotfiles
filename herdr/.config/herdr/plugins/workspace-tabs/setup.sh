@@ -1,16 +1,15 @@
 #!/bin/sh
-# On workspace.created: make one tab per command in TABS.
+# On workspace.created: make the tabs listed in TABS.
 # Plain POSIX sh + awk: no bash, no jq. Works with dash, busybox, macOS/Linux sh.
 set -eu
 
 HERDR=${HERDR_BIN_PATH:-herdr}
 
-# One tab per line: the command to run there. "-" = plain shell.
-# Tabs are unlabeled, so herdr shows only their numbers.
+# One tab per line: "label|command". Empty command = plain shell.
 # The first line reuses the workspace's default tab; the rest are created in order.
-TABS='claude
-nvim .
--'
+TABS='claude|claude
+nvim|nvim .
+terminal|'
 
 h() { "$HERDR" "$@" </dev/null; }
 
@@ -52,17 +51,18 @@ first_tab=$(printf '%s\n' "$tabs" | first_of tab_id)
 [ "$(printf '%s\n' "$tabs" | json_get tab_id | wc -l)" -le 1 ] || exit 0
 
 n=0
-printf '%s\n' "$TABS" | while IFS= read -r cmd; do
-  [ -n "$cmd" ] || continue
+printf '%s\n' "$TABS" | while IFS='|' read -r name cmd; do
+  [ -n "$name" ] || continue
   n=$((n + 1))
   if [ $n -eq 1 ]; then
+    h tab rename "$first_tab" "$name" >/dev/null
     pane=$first_pane
   elif [ -n "$cwd" ]; then
-    pane=$(h tab create --workspace "$ws_id" --no-focus --cwd "$cwd" | first_of pane_id)
+    pane=$(h tab create --workspace "$ws_id" --label "$name" --no-focus --cwd "$cwd" | first_of pane_id)
   else
-    pane=$(h tab create --workspace "$ws_id" --no-focus | first_of pane_id)
+    pane=$(h tab create --workspace "$ws_id" --label "$name" --no-focus | first_of pane_id)
   fi
-  [ "$cmd" = - ] || h pane run "$pane" "$cmd" >/dev/null
+  [ -z "$cmd" ] || h pane run "$pane" "$cmd" >/dev/null
 done
 
 h tab focus "$first_tab" >/dev/null
