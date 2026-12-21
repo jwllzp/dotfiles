@@ -1,15 +1,16 @@
 #!/bin/sh
-# On workspace.created: make the tabs listed in TABS.
+# On workspace.created: make one tab per command in TABS.
 # Plain POSIX sh + awk: no bash, no jq. Works with dash, busybox, macOS/Linux sh.
 set -eu
 
 HERDR=${HERDR_BIN_PATH:-herdr}
 
-# One tab per line: "label|command". Empty command = plain shell.
+# One tab per line: the command to run there. "-" = plain shell.
+# Tabs are unlabeled, so herdr shows only their numbers.
 # The first line reuses the workspace's default tab; the rest are created in order.
-TABS='claude|claude
-nvim|nvim .
-terminal|'
+TABS='claude
+nvim .
+-'
 
 h() { "$HERDR" "$@" </dev/null; }
 
@@ -46,31 +47,22 @@ while [ $i -lt 20 ]; do
 done
 
 tabs=$(h tab list --workspace "$ws_id")
-has() { case $tabs in *"\"label\":\"$1\""*) return 0 ;; esac; return 1; }
-
-missing=0
-for name in $(printf '%s\n' "$TABS" | cut -d'|' -f1); do has "$name" || missing=1; done
-[ "$missing" = 1 ] || exit 0 # already seeded
-
 first_tab=$(printf '%s\n' "$tabs" | first_of tab_id)
+# Already seeded (or the user made tabs): leave it alone.
+[ "$(printf '%s\n' "$tabs" | json_get tab_id | wc -l)" -le 1 ] || exit 0
 
 n=0
-printf '%s\n' "$TABS" | while IFS='|' read -r name cmd; do
-  [ -n "$name" ] || continue
+printf '%s\n' "$TABS" | while IFS= read -r cmd; do
+  [ -n "$cmd" ] || continue
   n=$((n + 1))
-  has "$name" && continue
   if [ $n -eq 1 ]; then
-    h tab rename "$first_tab" "$name" >/dev/null
     pane=$first_pane
+  elif [ -n "$cwd" ]; then
+    pane=$(h tab create --workspace "$ws_id" --no-focus --cwd "$cwd" | first_of pane_id)
   else
-    if [ -n "$cwd" ]; then
-      res=$(h tab create --workspace "$ws_id" --label "$name" --no-focus --cwd "$cwd")
-    else
-      res=$(h tab create --workspace "$ws_id" --label "$name" --no-focus)
-    fi
-    pane=$(printf '%s\n' "$res" | first_of pane_id)
+    pane=$(h tab create --workspace "$ws_id" --no-focus | first_of pane_id)
   fi
-  [ -z "$cmd" ] || h pane run "$pane" "$cmd" >/dev/null
+  [ "$cmd" = - ] || h pane run "$pane" "$cmd" >/dev/null
 done
 
 h tab focus "$first_tab" >/dev/null
